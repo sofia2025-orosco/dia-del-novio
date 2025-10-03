@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feliz Día del Novio 💙💗</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(to bottom, #a8d8ff, #ffc1e3);
+      text-align: center;
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    h1 {
+      margin-top: 30px;
+      font-size: 2.5em;
+      color: #2c3e50;
+      text-shadow: 2px 2px #ffb6c1;
+    }
+
+    /* Carta en el centro */
+    .carta {
+      background: rgba(255, 255, 255, 0.9);
+      display: inline-block;
+      padding: 20px;
+      margin: 20px auto;
+      border-radius: 20px;
+      width: 90%;
+      max-width: 600px;
+      font-size: 1.1em;
+      color: #2c3e50;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      line-height: 1.6;
+      animation: aparecer 1.5s ease;
+    }
+
+    button {
+      background-color: #ffb6c1;
+      border: none;
+      padding: 12px 25px;
+      font-size: 1.1em;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: 0.3s;
+      color: #2c3e50;
+      font-weight: bold;
+      margin: 15px;
+    }
+
+    button:hover {
+      background-color: #87cefa;
+      transform: scale(1.1);
+    }
+
+    #mensaje {
+      margin-top: 15px;
+      font-size: 1.3em;
+      font-style: italic;
+      color: #2c3e50;
+      background: rgba(255,255,255,0.6);
+      display: inline-block;
+      padding: 12px;
+      border-radius: 15px;
+      animation: aparecer 1s ease;
+    }
+
+    /* Corazones flotando */
+    .corazon {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      background-color: #ff69b4;
+      transform: rotate(45deg);
+      animation: flotar 8s infinite ease-in;
+    }
+
+    .corazon::before, .corazon::after {
+      content: '';
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      background-color: #ff69b4;
+      border-radius: 50%;
+    }
+
+    .corazon::before {
+      top: -9px;
+      left: 0;
+    }
+
+    .corazon::after {
+      left: -9px;
+      top: 0;
+    }
+
+    @keyframes flotar {
+      0% {
+        transform: translateY(0) rotate(45deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-800px) rotate(45deg);
+        opacity: 0;
+      }
+    }
+
+    @keyframes aparecer {
+      from {opacity: 0; transform: scale(0.8);}
+      to {opacity: 1; transform: scale(1);}
+    }
+
+    /* Ajustes para celular */
+    @media (max-width: 480px) {
+      h1 {
+        font-size: 1.8em;
+      }
+      .carta {
+        font-size: 1em;
+        padding: 15px;
+      }
+      button {
+        font-size: 1em;
+        padding: 10px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>💙💗 ¡Feliz Día del Novio! 💗💙</h1>
+
+  <!-- Mini carta personalizada -->
+  <div class="carta">
+    <p>
+      Mi amor, feliz día del novio. Gracias por todo en serio, eres el mejor novio 
+      porque me das mucha paz y felicidad.  
+      Eres mi orgullo, siempre sigues adelante y yo siempre estaré contigo en todas.  
+      Somos una familia, la mamita la quiero mucho y sé que me falta conocer a toda 
+      tu familia, pero sé que los voy a querer y ellos a mí.  
+      Quiero cumplir todo en mi vida contigo a mi lado, porque eres tú.  
+      Te amo demasiadooo 💙💗.  
+    </p>
+  </div>
+
+  <!-- Botón para frases -->
+  <div>
+    <button onclick="mostrarMensaje()">💌 Ver frase romántica</button>
+    <div id="mensaje"></div>
+  </div>
+
+  <script>
+    const mensajes = [
+      "Eres mi persona favorita 💙",
+      "Gracias por hacerme sonreír cada día 💗",
+      "A tu lado todo es más bonito 💕",
+      "Eres mi lugar seguro 💙",
+      "Te amo más de lo que las palabras pueden decir 💗",
+      "Siempre juntos, pase lo que pase 💕"
+    ];
+
+    function mostrarMensaje() {
+      const mensaje = mensajes[Math.floor(Math.random() * mensajes.length)];
+      document.getElementById("mensaje").innerText = mensaje;
+    }
+
+    // Crear corazones flotantes
+    function crearCorazon() {
+      const corazon = document.createElement("div");
+      corazon.classList.add("corazon");
+      document.body.appendChild(corazon);
+
+      corazon.style.left = Math.random() * window.innerWidth + "px";
+      corazon.style.top = window.innerHeight + "px";
+
+      setTimeout(() => {
+        corazon.remove();
+      }, 8000);
+    }
+
+    setInterval(crearCorazon, 500);
+  </script>
+</body>
+</html>
